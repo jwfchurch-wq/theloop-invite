@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width">
+  <title>Join on The Loop</title>
+</head>
+<body>
+  <script>
+    const code = window.location.pathname.split('/').pop();
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    const isAndroid = /Android/.test(navigator.userAgent);
+
+    if (isIOS || isAndroid) {
+      window.location.href = `theloop://join/${code}`;
+      setTimeout(() => {
+        window.location.href = isIOS
+          ? 'https://apps.apple.com/app/id[APP_STORE_ID]'
+          : 'https://play.google.com/store/apps/details?id=com.theloop.app';
+      }, 1500);
+    } else {
+      document.body.innerHTML = '<p style="font-family:sans-serif;text-align:center;margin-top:40px;">Open this link on your phone to join The Loop.</p>';
+    }
+  </script>
+  <p style="font-family:sans-serif;text-align:center;margin-top:40px;">Opening The Loop…</p>
+</body>
+</html>
